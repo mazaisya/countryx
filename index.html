@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#C2410C">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>SuperApp Demo · Country X</title>
 <meta name="claude:search" content="Interactive phone mock-up of an everyday telco super app for a sample market, in dark orange: wallet, QR pay, local food delivery, shop, deals and points, prepaid data, prepaid electricity credit, money received from family abroad and giving. Sample flows with fake US dollars, Tetum greetings and a presenter console for brand colour and launch.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -42,8 +42,7 @@ h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
 
 .device { position: relative; width: 100%; height: 100%; background: var(--bg); overflow: hidden; display: flex; flex-direction: column; }
 .statusbar { display: none; }
-@media (max-width: 559px), (max-height: 719px) { .device { position: fixed; inset: 0; width: auto; height: var(--app-h, 100%); } }
-@media (display-mode: standalone) and (max-width: 559px) { .device { height: 100vh; height: max(var(--app-h, 100vh), 100vh); } }
+@media (max-width: 559px), (max-height: 719px) { .device { position: fixed; inset: 0; width: auto; height: auto; } }
 @media (min-width: 560px) and (min-height: 720px) {
   body { background: #EEDFD2; }
   .device { width: 400px; height: min(866px, calc(100% - 40px)); border-radius: 50px; border: 11px solid #1A0C04; box-shadow: 0 40px 90px rgba(80, 30, 4, 0.28); }
@@ -308,8 +307,6 @@ h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
   const ss = store.get('sapp-tl-state'); if (ss) st = Object.assign(st, ss);
   const persist = () => store.set('sapp-tl-state', st);
 
-  const fitScreen = () => { const iosApp = /iPhone|iPad|iPod/.test(navigator.userAgent) && (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches); const h = iosApp ? (matchMedia('(orientation: landscape)').matches ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height)) : window.innerHeight; document.documentElement.style.setProperty('--app-h', h + 'px'); };
-  fitScreen(); window.addEventListener('resize', fitScreen); window.addEventListener('orientationchange', () => setTimeout(fitScreen, 300));
   const $ = (s) => document.querySelector(s);
   const dev = $('#device');
   const money = (n) => '$' + Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
