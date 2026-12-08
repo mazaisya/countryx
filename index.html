@@ -33,7 +33,7 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; margin: 0; }
-body { background: #EEDFD2; font-family: var(--font); color: var(--ink); display: flex; justify-content: center; align-items: center; -webkit-font-smoothing: antialiased; }
+body { background: var(--card); font-family: var(--font); color: var(--ink); display: flex; justify-content: center; align-items: center; -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; text-align: inherit; }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--brand-mid); outline-offset: 2px; }
 h1, h2, h3, p { margin: 0; }
@@ -42,7 +42,9 @@ h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
 
 .device { position: relative; width: 100%; height: 100%; background: var(--bg); overflow: hidden; display: flex; flex-direction: column; }
 .statusbar { display: none; }
+@media (max-width: 559px), (max-height: 719px) { .device { position: fixed; inset: 0; width: auto; height: var(--app-h, 100%); } }
 @media (min-width: 560px) and (min-height: 720px) {
+  body { background: #EEDFD2; }
   .device { width: 400px; height: min(866px, calc(100% - 40px)); border-radius: 50px; border: 11px solid #1A0C04; box-shadow: 0 40px 90px rgba(80, 30, 4, 0.28); }
   .statusbar { display: flex; position: absolute; top: 0; left: 0; right: 0; height: 44px; padding: 14px 26px 0; justify-content: space-between; font-size: 14px; font-weight: 700; z-index: 40; color: #fff; pointer-events: none; mix-blend-mode: difference; }
   .island { position: absolute; top: 10px; left: 50%; width: 110px; height: 30px; margin-left: -55px; background: #1A0C04; border-radius: 20px; z-index: 41; }
@@ -305,6 +307,8 @@ h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
   const ss = store.get('sapp-tl-state'); if (ss) st = Object.assign(st, ss);
   const persist = () => store.set('sapp-tl-state', st);
 
+  const fitScreen = () => { const iosApp = navigator.standalone === true; const h = iosApp ? (matchMedia('(orientation: landscape)').matches ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height)) : window.innerHeight; document.documentElement.style.setProperty('--app-h', h + 'px'); };
+  fitScreen(); window.addEventListener('resize', fitScreen); window.addEventListener('orientationchange', () => setTimeout(fitScreen, 300));
   const $ = (s) => document.querySelector(s);
   const dev = $('#device');
   const money = (n) => '$' + Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
